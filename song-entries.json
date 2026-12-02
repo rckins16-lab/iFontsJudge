@@ -1,0 +1,141 @@
+{
+  "title": "iFONTS Music Song Entries",
+  "musicSite": "",
+  "playerLink": "https://rckins16-lab.github.io/FontsMusic/",
+  "judges": 11,
+  "criteria": [
+    {
+      "name": "Vocal Quality and Technique",
+      "max": 40,
+      "points": [
+        "Pitch Accuracy: hitting notes correctly and consistently",
+        "Tone & Control: stability, breath control and dynamics (volume control)",
+        "Diction & Timing: clarity of lyrics and sync with the accompaniment"
+      ]
+    },
+    {
+      "name": "Originality and Arrangement",
+      "max": 30,
+      "points": [
+        "Creative Arrangement: changing the tempo, genre or style to make it unique, not a karaoke-style imitation",
+        "Artistic Interpretation: how the singer interprets the meaning and mood, adding their own perspective",
+        "Individuality: making the song their own through phrasing or stylistic choices"
+      ]
+    },
+    {
+      "name": "Emotional Delivery and Interpretation",
+      "max": 20,
+      "points": [
+        "Expression & Passion: conveying the song's emotion through expression, language and vocal nuance",
+        "Lyrical Understanding: showing the lyrics' meaning through phrasing and emphasis"
+      ]
+    },
+    {
+      "name": "Listener's Impression",
+      "max": 10,
+      "points": [
+        "Charisma, and the ability to leave a lyrical impact on the listener"
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "name": "Tone Quality",
+      "text": "Listen for rich vocal character."
+    },
+    {
+      "name": "Interpretation",
+      "text": "Make sure the artist's vocal expression matches the song's meaning."
+    },
+    {
+      "name": "Impact",
+      "text": "Judge how memorable and engaging the song is to the listener."
+    }
+  ],
+  "entries": [
+    {
+      "no": 1,
+      "title": "Don't You Worry 'Bout a Thing",
+      "artist": "Mikayla",
+      "file": "DontYouWorryBoutAThing.mp4"
+    },
+    {
+      "no": 2,
+      "title": "Angel 2 Me",
+      "artist": "Janji",
+      "file": "Angel2Me.mp4"
+    },
+    {
+      "no": 3,
+      "title": "Make Me Feel",
+      "artist": "Patty",
+      "file": "MakeMeFeel.mp3"
+    },
+    {
+      "no": 4,
+      "title": "It Depends",
+      "artist": "Comic Neue",
+      "file": "ItDependsCover.mp4"
+    },
+    {
+      "no": 5,
+      "title": "Sarah",
+      "artist": "GVL",
+      "file": "Sarah.mp3"
+    },
+    {
+      "no": 6,
+      "title": "Ngayong Gabi",
+      "artist": "Patwek",
+      "file": "NgayongGabi.mp4"
+    },
+    {
+      "no": 7,
+      "title": "Catch Me If You Can",
+      "artist": "Abel",
+      "file": "CatchMeIfYouCanAbel.mp4"
+    },
+    {
+      "no": 8,
+      "title": "Escapism",
+      "artist": "Circe",
+      "file": "Escpizm.mp4"
+    },
+    {
+      "no": 9,
+      "title": "Hanggang Dito Na Lang",
+      "artist": "Arthor",
+      "file": "Hanggangditonalang.mp4"
+    },
+    {
+      "no": 10,
+      "title": "Devotion",
+      "artist": "Mistral Rub1k",
+      "file": "DevotionJustinBieberftDijonMistralRub1k.mp4"
+    },
+    {
+      "no": 11,
+      "title": "Can You Love Me Tonight?",
+      "artist": "Sant x Bright",
+      "file": "CanYouLoveMeTonightSantXBright.mp4"
+    },
+    {
+      "no": 12,
+      "title": "All the Stars",
+      "artist": "Kerbin x Kylie",
+      "file": "AllthestarsKerbinxKylie.mp4"
+    },
+    {
+      "no": 13,
+      "title": "Boom",
+      "artist": "Patwek x Abel",
+      "file": "BoomPatwekxAbel.mp4"
+    },
+    {
+      "no": 14,
+      "title": "Over and Over Again",
+      "artist": "Bailey x Mikayla",
+      "file": "OverAndOverAgain.mp4"
+    }
+  ]
+}

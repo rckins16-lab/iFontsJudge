@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iFONTS Cover Art Judging</title>
+<meta name="description" content="Judging sheet for the iFONTS Music cover art entries.">
+<link rel="icon" href="cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: sticky top bar with Score / Results tabs; Score = intro + criteria guide, then one card per
+   song entry (play button, criteria rows, comment); a sticky mini-player at the bottom keeps the music going. */
+:root {
+  --ink: #fff4f0;
+  --ink-dim: #f0b9ad;
+  --ink-faint: #b97a70;
+  --ember: #ff5a3c;
+  --gold: #f2c46b;
+  --wine: #1c0507;
+  --panel: rgba(48, 9, 12, 0.74);
+  --panel-2: rgba(255, 220, 210, 0.06);
+  --line: rgba(255, 196, 182, 0.16);
+  --ok: #7fd6a4;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--wine); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+[hidden] { display: none !important; }
+.backdrop { position: fixed; inset: -60px; z-index: 0; background-position: center; background-size: cover; filter: blur(42px) saturate(1.2) brightness(0.45); }
+.shade { position: fixed; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(28, 5, 7, 0.35), rgba(28, 5, 7, 0.9)); }
+
+.bar { position: sticky; top: 0; z-index: 5; background: rgba(28, 5, 7, 0.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.bar-in, .wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 12px; }
+.brand { display: flex; flex-direction: column; min-width: 0; }
+.brand b { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; }
+.brand b span { color: var(--ember); }
+.brand small { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+nav.tabs { display: flex; gap: 4px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+nav.tabs a { text-decoration: none; color: var(--ink-dim); font-weight: 600; font-size: 0.9rem; padding: 7px 16px; border-radius: 999px; }
+nav.tabs a[aria-current="page"] { background: var(--ink); color: var(--wine); }
+
+.wrap { position: relative; z-index: 1; padding-block: 24px 140px; display: flex; flex-direction: column; gap: 18px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); min-width: 0; }
+.pad { padding: 20px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.1; }
+h2 { font-weight: 800; font-size: 1.25rem; }
+.lede { color: var(--ink-dim); margin: 6px 0 0; max-width: 64ch; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+.muted { color: var(--ink-faint); }
+
+label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.9rem; }
+input[type="text"], textarea, select { font: inherit; font-weight: 400; color: var(--ink); background: rgba(255, 220, 210, 0.07); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; }
+textarea { resize: vertical; }
+input[type="text"]:focus, textarea:focus, select:focus { outline: 2px solid var(--ember); outline-offset: 1px; }
+::placeholder { color: var(--ink-faint); }
+select { cursor: pointer; font-weight: 600; }
+select option { background: #2a0709; color: var(--ink); }
+
+.judge-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 260px); gap: 16px; align-items: end; }
+@media (max-width: 600px) { .judge-row { grid-template-columns: minmax(0, 1fr); } }
+.progress { display: flex; flex-direction: column; gap: 6px; }
+.progress .track { height: 8px; border-radius: 8px; background: rgba(255, 220, 210, 0.12); overflow: hidden; }
+.progress .fill { height: 100%; width: 0; background: var(--ember); transition: width .25s; }
+.progress .txt { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+
+.guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.guide div { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.guide b { display: block; line-height: 1.3; }
+.guide em { font-style: normal; font-family: var(--font-mono); color: var(--gold); font-size: 0.8rem; }
+.tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.tips div { border-left: 3px solid var(--gold); padding: 4px 0 4px 12px; }
+.tips b { display: block; font-size: 0.9rem; }
+.tips span { font-size: 0.85rem; color: var(--ink-dim); }
+
+.entry-head { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.play-big { width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: var(--ink); color: var(--wine); box-shadow: 0 8px 24px -8px rgba(255, 90, 60, 0.7); }
+.play-big svg { width: 22px; height: 22px; }
+.play-big:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+.entry.playing .play-big { background: var(--ember); color: var(--ink); }
+.e-no { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--ink-faint); }
+.e-title { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; line-height: 1.2; overflow-wrap: anywhere; }
+.e-artist { color: var(--ink-dim); font-size: 0.9rem; }
+.e-total { text-align: right; }
+.e-total .num { font-family: var(--font-mono); font-weight: 700; font-size: 1.7rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.e-total .of { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-faint); }
+.chip { display: inline-block; font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; margin-top: 6px; }
+.chip.done { background: rgba(127, 214, 164, 0.14); color: var(--ok); }
+.chip.todo { background: rgba(255, 220, 210, 0.08); color: var(--ink-faint); }
+
+.crit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 240px) 96px; gap: 8px 16px; align-items: center; padding: 14px 20px; }
+.crit + .crit { border-top: 1px dashed var(--line); }
+.crit-name { font-weight: 600; }
+.crit-name span { font-family: var(--font-mono); font-size: 0.75rem; color: var(--gold); font-weight: 500; margin-left: 6px; }
+.crit ul { margin: 4px 0 0; padding-left: 18px; font-size: 0.8rem; color: var(--ink-faint); }
+.crit li + li { margin-top: 2px; }
+@media (max-width: 680px) { .crit { grid-template-columns: minmax(0, 1fr) 96px; } .crit .slider { grid-column: 1 / -1; grid-row: 2; } .crit ul { grid-column: 1 / -1; } }
+.score-box { display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
+.score-box input { width: 58px; font: inherit; font-family: var(--font-mono); font-weight: 700; text-align: center; color: var(--ink); background: rgba(255, 220, 210, 0.08); border: 1px solid var(--line); border-radius: 8px; padding: 7px 4px; -moz-appearance: textfield; }
+.score-box input::-webkit-outer-spin-button, .score-box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.score-box input:focus { outline: 2px solid var(--ember); outline-offset: 1px; }
+.score-box span { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-faint); min-width: 24px; }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; background: transparent; cursor: pointer; margin: 0; --p: 0%; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(to right, var(--ember) var(--p), rgba(255, 220, 210, 0.16) var(--p)); }
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 6px; background: rgba(255, 220, 210, 0.16); }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--ember); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); margin-top: -7px; box-shadow: 0 0 0 4px rgba(255, 90, 60, 0.25); }
+input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--ink); }
+input[type="range"]:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 6px; }
+input[type="range"].unset::-webkit-slider-thumb { background: var(--ink-faint); }
+.comment { padding: 4px 20px 18px; }
+.comment textarea { min-height: 72px; }
+
+.btn { font: inherit; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 10px 18px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.btn:hover { background: rgba(255, 220, 210, 0.12); }
+.btn.primary { background: var(--ink); color: var(--wine); border-color: transparent; }
+.btn.danger { color: #ff9b8a; }
+.btn:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.toast { font-size: 0.85rem; color: var(--ok); }
+.error { color: #ff9b8a; font-size: 0.88rem; }
+.code-box { font-family: var(--font-mono); font-size: 0.78rem; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-wrap: anywhere; max-height: 140px; overflow-y: auto; user-select: all; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 560px; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; background: rgba(0, 0, 0, 0.2); }
+td.n, th.n { text-align: right; font-family: var(--font-mono); }
+tbody tr:last-child td { border-bottom: 0; }
+.rank { font-family: var(--font-mono); font-weight: 700; }
+tr.top1 td { background: rgba(242, 196, 107, 0.12); }
+tr.top1 .rank { color: var(--gold); }
+td .sub { display: block; font-size: 0.8rem; color: var(--ink-dim); }
+.judges-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.judges-list span { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; }
+
+.mini {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+  background: rgba(28, 5, 7, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.mini-in { max-width: 980px; margin: 0 auto; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.mini .play-big { width: 44px; height: 44px; }
+.mini-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mini-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-times { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mini-jump { font-size: 0.82rem; padding: 7px 12px; }
+footer { text-align: center; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+footer a { color: var(--ink-dim); }
+
+.entry-head { grid-template-columns: 150px minmax(0, 1fr) auto; align-items: start; }
+.cover-btn { padding: 0; border: 0; background: #000; cursor: zoom-in; width: 150px; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; display: block; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.8); }
+.cover-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cover-btn:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+.who { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.who-row { display: flex; align-items: center; gap: 12px; }
+.who .play-big { width: 46px; height: 46px; flex: none; }
+.no-audio { font-size: 0.8rem; color: var(--ink-faint); }
+.view-btn { align-self: flex-start; font-size: 0.82rem; padding: 6px 12px; }
+@media (max-width: 600px) {
+  .entry-head { grid-template-columns: 96px minmax(0, 1fr); }
+  .cover-btn { width: 96px; }
+  .e-total { grid-column: 1 / -1; text-align: left; display: flex; align-items: baseline; gap: 8px; }
+  .e-total .chip { margin: 0 0 0 auto; }
+}
+.lightbox { position: fixed; inset: 0; z-index: 30; background: rgba(8, 2, 3, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.lb-main { max-width: min(92vw, 820px); max-height: 70vh; width: auto; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8); }
+.lb-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.lb-small { display: flex; align-items: center; gap: 10px; color: var(--ink-dim); font-size: 0.85rem; }
+.lb-small img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; }
+.lb-info { text-align: center; }
+.lb-info b { font-family: var(--font-display); font-size: 1.2rem; display: block; }
+.lb-info span { color: var(--ink-dim); font-size: 0.85rem; }
+
+.site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-nav a {
+  text-decoration: none; font-weight: 600; font-size: 0.85rem; color: var(--ink-dim);
+  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: rgba(28, 5, 7, 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: background .15s, color .15s; white-space: nowrap;
+}
+.site-nav a:hover { color: var(--ink); background: rgba(255, 90, 60, 0.2); }
+.site-nav a[aria-current="page"] { background: var(--ember); border-color: transparent; color: #fff; }
+.site-nav .to-player { margin-left: auto; border-style: dashed; }
+.site-nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="bar-in" style="padding-bottom: 0"><nav class="site-nav" aria-label="Judging pages"><a href="index.html">Song Judging</a><a href="covers.html" aria-current="page">Cover Art Judging</a><a id="playerNav" class="to-player" href="https://rckins16-lab.github.io/FontsMusic/">Music player ↗</a></nav></div>
+  <div class="bar-in">
+    <div class="brand">
+      <b>iFONTS <span>Cover Art</span></b>
+      <small id="contestTitle">Cover art entries</small>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#score" id="tabScore">Score</a>
+      <a href="#results" id="tabResults">Results</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- SCORE -->
+  <section id="viewScore" class="stack">
+    <div class="panel pad stack">
+      <div>
+        <div class="eyebrow">Judge's sheet</div>
+        <h1>Cover Art Judging</h1>
+        <p class="lede">Play each song, look at its cover, then score how well the cover art depicts the song. Tap a cover to see it full size and at phone size. Your scores save on this device as you go, and the music keeps playing while you score.</p>
+      </div>
+      <div class="judge-row">
+        <label class="field" for="judgeName">Which judge are you?
+          <select id="judgeName"><option value="">Choose your judge number</option></select>
+        </label>
+        <div class="progress" aria-live="polite">
+          <div class="track"><div class="fill" id="progFill"></div></div>
+          <div class="txt" id="progTxt">0 of 0 entries scored</div>
+        </div>
+      </div>
+      <div class="guide" id="guide"></div>
+      <div>
+        <div class="eyebrow" style="margin-bottom: 8px">Tips for evaluation (jury's point of view)</div>
+        <div class="tips" id="tips"></div>
+      </div>
+    </div>
+    <div id="entries" class="stack"></div>
+    <div class="actions" style="justify-content: space-between">
+      <a class="btn primary" href="#results">Done scoring? Get my results code</a>
+      <button class="btn danger" id="resetBtn" type="button">Clear my scores</button>
+    </div>
+    <div class="panel pad" id="resetConfirm" hidden>
+      <p style="margin: 0 0 12px">Clear every score and comment on this device? This can't be undone.</p>
+      <div class="actions">
+        <button class="btn danger" id="resetYes" type="button">Yes, clear them</button>
+        <button class="btn" id="resetNo" type="button">Keep my scores</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="viewResults" class="stack" hidden>
+    <div class="panel pad stack">
+      <div>
+        <div class="eyebrow">For judges</div>
+        <h2>Your results</h2>
+        <p class="lede" id="mySummary">Score at least one entry to get your code.</p>
+      </div>
+      <div id="myTable"></div>
+      <div>
+        <div class="eyebrow" style="margin-bottom: 6px">Your results code</div>
+        <div class="code-box" id="myCode">—</div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="copyCode" type="button">Copy my code</button>
+        <span class="toast" id="copyToast" aria-live="polite"></span>
+      </div>
+      <p class="muted" style="margin: 0; font-size: 0.85rem">Send this code to the organizer by chat or text. It holds your name, scores and comments.</p>
+    </div>
+
+    <div class="panel pad stack">
+      <div>
+        <div class="eyebrow">For the organizer</div>
+        <h2>Combine all judges</h2>
+        <p class="lede">Paste every judge's results code, one per line. The final ranking uses each entry's average total across the judges.</p>
+      </div>
+      <label class="field" for="codesIn">Judges' codes
+        <textarea id="codesIn" style="min-height: 140px; font-family: var(--font-mono); font-size: 0.8rem" placeholder="Paste codes here, one per line"></textarea>
+      </label>
+      <div class="actions">
+        <button class="btn primary" id="combineBtn" type="button">Combine scores</button>
+        <span class="error" id="combineErr" aria-live="polite"></span>
+      </div>
+      <div id="judgesUsed"></div>
+      <div id="finalWrap"></div>
+      <div class="actions" id="exportRow" hidden>
+        <button class="btn" id="csvBtn" type="button">Download results (CSV)</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>iFONTS Music · <a id="musicLink" href="https://rckins16-lab.github.io/FontsMusic/">Open the music player</a></footer>
+</main>
+
+<div class="mini" id="mini" hidden>
+  <div class="mini-in">
+    <button class="play-big" id="miniPlay" type="button" aria-label="Play"><svg id="miniIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+    <div class="mini-info">
+      <div class="mini-title" id="miniTitle">—</div>
+      <input type="range" id="miniSeek" min="0" max="1000" value="0" aria-label="Seek">
+      <div class="mini-times"><span id="miniCur">0:00</span> / <span id="miniDur">0:00</span></div>
+    </div>
+    <button class="btn mini-jump" id="miniJump" type="button">Go to its score sheet</button>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Cover art full size" hidden>
+  <img class="lb-main" id="lbImg" src="" alt="">
+  <div class="lb-info"><b id="lbTitle"></b><span id="lbMeta"></span></div>
+  <div class="lb-row">
+    <div class="lb-small"><img id="lbSmall" src="" alt=""><span>At phone size</span></div>
+    <button class="btn" id="lbPlay" type="button">Play song</button>
+    <button class="btn primary" id="lbClose" type="button">Close</button>
+  </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const mk = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const f2 = (n) => (Math.round(n * 100) / 100).toString();
+const tfmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+
+let C = null;                          // entries.json
+let S = { judge: "", scores: {}, notes: {} };
+let KEY = "", combined = null;
+const audio = $("audio");
+let current = null, triedRoot = false;
+
+const MAX = () => C.criteria.reduce((a, c) => a + Number(c.max || 0), 0);
+const eid = (e) => String(e.no);
+const songKey = (e) => e.file.split("/").pop().replace(/\.[^.]+$/, "");
+const base = () => { const b = (C.musicSite || "").trim(); return b ? b.replace(/\/?$/, "/") : ""; };
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+function save() { store(KEY, JSON.stringify(S)); }
+function load() { try { const v = JSON.parse(store(KEY) || "null"); if (v) S = { judge: v.judge || "", scores: v.scores || {}, notes: v.notes || {} }; } catch (e) {} }
+function totalFor(id, sc = S.scores) { const s = sc[id] || {}; return C.criteria.reduce((a, _, i) => a + (typeof s[i] === "number" ? s[i] : 0), 0); }
+function isDone(id, sc = S.scores) { const s = sc[id] || {}; return C.criteria.every((_, i) => typeof s[i] === "number"); }
+function anyScored(id) { const s = S.scores[id] || {}; return C.criteria.some((_, i) => typeof s[i] === "number"); }
+function paint(r) { r.style.setProperty("--p", ((r.value - r.min) / (r.max - r.min) * 100) + "%"); }
+
+/* ---------- Audio ---------- */
+function playEntry(e) {
+  if (current && eid(current) === eid(e)) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
+  current = e; triedRoot = false;
+  audio.src = base() + e.file;
+  audio.play().catch(() => {});
+  $("mini").hidden = false; $("miniTitle").textContent = `${String(e.no).padStart(2, "0")} · ${e.title} — ${e.artist}`;
+  markPlaying();
+}
+audio.addEventListener("error", () => {
+  if (current && !triedRoot) { triedRoot = true; audio.src = base() + current.file.split("/").pop(); audio.play().catch(() => {}); return; }
+  if (current) $("miniTitle").textContent = `Couldn't load "${current.title}". Check the file on the music site.`;
+});
+function markPlaying() {
+  document.querySelectorAll(".entry").forEach((card) => {
+    const on = current && card.dataset.id === eid(current) && !audio.paused;
+    card.classList.toggle("playing", !!on);
+    const b = card.querySelector(".play-big"); if (!b) return; b.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor">${on ? PAUSE : PLAY}</svg>`;
+    b.setAttribute("aria-label", (on ? "Pause " : "Play ") + card.dataset.title);
+  });
+  $("miniIcon").innerHTML = audio.paused ? PLAY : PAUSE;
+  $("miniPlay").setAttribute("aria-label", audio.paused ? "Play" : "Pause");
+}
+audio.addEventListener("play", markPlaying);
+audio.addEventListener("pause", markPlaying);
+audio.addEventListener("loadedmetadata", () => { $("miniDur").textContent = tfmt(audio.duration); });
+let seeking = false;
+audio.addEventListener("timeupdate", () => {
+  if (seeking || !audio.duration) return;
+  $("miniSeek").value = Math.round(audio.currentTime / audio.duration * 1000); paint($("miniSeek"));
+  $("miniCur").textContent = tfmt(audio.currentTime);
+});
+$("miniSeek").addEventListener("input", () => { seeking = true; paint($("miniSeek")); });
+$("miniSeek").addEventListener("change", () => { if (audio.duration) audio.currentTime = $("miniSeek").value / 1000 * audio.duration; seeking = false; });
+$("miniPlay").addEventListener("click", () => { if (!current) return; audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
+$("miniJump").addEventListener("click", () => {
+  if (!current) return;
+  if (location.hash === "#results") location.hash = "#score";
+  setTimeout(() => { const c = document.querySelector(`.entry[data-id="${eid(current)}"]`); if (c) { c.scrollIntoView({ behavior: "smooth", block: "start" }); c.querySelector("input").focus({ preventScroll: true }); } }, 60);
+});
+
+/* ---------- Score view ---------- */
+function buildGuide() {
+  const g = $("guide"); g.textContent = "";
+  C.criteria.forEach((c) => { const d = mk("div"); d.append(mk("b", {}, c.name), mk("em", {}, `${c.max} points`)); g.append(d); });
+  const t = mk("div"); t.append(mk("b", {}, "Total"), mk("em", {}, `${MAX()} points`)); g.append(t);
+  const tp = $("tips"); tp.textContent = "";
+  (C.tips || []).forEach((x) => { const d = mk("div"); d.append(mk("b", {}, x.name), mk("span", {}, x.text)); tp.append(d); });
+}
+
+function buildEntries() {
+  const box = $("entries"); box.textContent = "";
+  C.entries.forEach((e) => {
+    const id = eid(e);
+    const card = mk("article", { class: "panel entry", "data-id": id, "data-title": e.title, "aria-label": `${e.title} by ${e.artist}` });
+    const head = mk("div", { class: "entry-head" });
+    const cb = mk("button", { class: "cover-btn", type: "button", "aria-label": `View the ${e.title} cover full size` });
+    cb.append(mk("img", { src: e.cover, alt: `Cover art for ${e.title}`, loading: "lazy" }));
+    cb.addEventListener("click", () => openLightbox(e));
+    const who = mk("div", { class: "who" });
+    const row = mk("div", { class: "who-row" });
+    if (e.file) {
+      const pb = mk("button", { class: "play-big", type: "button", "aria-label": "Play " + e.title }); pb.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor">${PLAY}</svg>`;
+      pb.addEventListener("click", () => playEntry(e)); row.append(pb);
+    }
+    const nm = mk("div", { style: "min-width:0" });
+    nm.append(mk("div", { class: "e-no" }, "ENTRY " + String(e.no).padStart(2, "0")), mk("div", { class: "e-title" }, e.title), mk("div", { class: "e-artist" }, e.artist));
+    row.append(nm); who.append(row);
+    if (!e.file) who.append(mk("div", { class: "no-audio" }, "No song file for this entry yet."));
+    const vb = mk("button", { class: "btn view-btn", type: "button" }, "View full size"); vb.addEventListener("click", () => openLightbox(e)); who.append(vb);
+    const tot = mk("div", { class: "e-total" });
+    tot.append(mk("div", { class: "num", id: "tot-" + id }, "0"), mk("div", { class: "of" }, "of " + MAX()), mk("span", { class: "chip todo", id: "chip-" + id }, "Not scored"));
+    head.append(cb, who, tot); card.append(head);
+
+    C.criteria.forEach((cr, i) => {
+      const row = mk("div", { class: "crit" });
+      const lab = mk("div", { style: "min-width:0" });
+      const nm = mk("div", { class: "crit-name" }, cr.name); nm.append(mk("span", {}, cr.max + " pts")); lab.append(nm);
+      if (cr.points && cr.points.length) { const ul = mk("ul"); cr.points.forEach((p) => ul.append(mk("li", {}, p))); lab.append(ul); }
+      const sl = mk("div", { class: "slider" });
+      const val = S.scores[id] && typeof S.scores[id][i] === "number" ? S.scores[id][i] : null;
+      const range = mk("input", { type: "range", min: "0", max: String(cr.max), step: "1", value: String(val ?? 0), "aria-label": `${cr.name} for ${e.title}` });
+      if (val === null) range.classList.add("unset");
+      paint(range); sl.append(range);
+      const sb = mk("div", { class: "score-box" });
+      const n = mk("input", { type: "number", inputmode: "numeric", min: "0", max: String(cr.max), step: "1", placeholder: "–", "aria-label": `${cr.name} score for ${e.title}, out of ${cr.max}` });
+      if (val !== null) n.value = String(val);
+      sb.append(n, mk("span", {}, "/" + cr.max));
+      const set = (v) => {
+        if (v === "" || v === null || isNaN(v)) { if (S.scores[id]) delete S.scores[id][i]; n.value = ""; range.value = 0; range.classList.add("unset"); }
+        else { v = Math.max(0, Math.min(Number(cr.max), Math.round(Number(v)))); S.scores[id] = S.scores[id] || {}; S.scores[id][i] = v; n.value = String(v); range.value = v; range.classList.remove("unset"); }
+        paint(range); save(); refresh(id);
+      };
+      range.addEventListener("input", () => set(range.value));
+      n.addEventListener("change", () => set(n.value));
+      row.append(lab, sl, sb); card.append(row);
+    });
+
+    const cm = mk("div", { class: "comment" });
+    const cl = mk("label", { class: "field" }, "Comment");
+    const ta = mk("textarea", { placeholder: "What works or doesn't in this cover?" }); ta.value = S.notes[id] || "";
+    ta.addEventListener("input", () => { S.notes[id] = ta.value; save(); });
+    cl.append(ta); cm.append(cl); card.append(cm);
+    box.append(card); refresh(id, true);
+  });
+  refreshProgress(); markPlaying();
+}
+function refresh(id, quiet) {
+  $("tot-" + id).textContent = f2(totalFor(id));
+  const chip = $("chip-" + id);
+  if (isDone(id)) { chip.className = "chip done"; chip.textContent = "Scored"; }
+  else if (anyScored(id)) { chip.className = "chip todo"; chip.textContent = "In progress"; }
+  else { chip.className = "chip todo"; chip.textContent = "Not scored"; }
+  if (!quiet) refreshProgress();
+}
+function refreshProgress() {
+  const n = C.entries.length, d = C.entries.filter((e) => isDone(eid(e))).length;
+  $("progFill").style.width = (n ? d / n * 100 : 0) + "%";
+  $("progTxt").textContent = `${d} of ${n} entries fully scored`;
+}
+
+/* ---------- Judge's results + code ---------- */
+const encode = (o) => "IFC1." + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function decode(code) { if (!code.startsWith("IFC1.")) throw new Error("bad"); return JSON.parse(decodeURIComponent(escape(atob(code.slice(5))))); }
+function renderMine() {
+  const wrap = $("myTable"); wrap.textContent = "";
+  if (!C.entries.some((e) => anyScored(eid(e)))) { $("mySummary").textContent = "Score at least one entry to get your code."; $("myCode").textContent = "—"; return; }
+  const name = S.judge;
+  const done = C.entries.filter((e) => isDone(eid(e))).length;
+  if (!name) { $("mySummary").textContent = "Choose your judge number at the top of the Score tab to get your code."; $("myCode").textContent = "—"; return; }
+  $("mySummary").textContent = `${name} · ${done} of ${C.entries.length} entries fully scored` + (done < C.entries.length ? ". You can still go back and finish." : ".");
+  const rows = C.entries.map((e) => ({ e, t: totalFor(eid(e)), any: anyScored(eid(e)), done: isDone(eid(e)) })).sort((a, b) => b.t - a.t);
+  const tw = mk("div", { class: "table-wrap" }), t = mk("table"), th = mk("thead"), hr = mk("tr");
+  ["#", "Entry", ...C.criteria.map((c) => `${c.name.split(" ")[0]} /${c.max}`), `Total /${MAX()}`].forEach((h, i) => hr.append(mk("th", { class: i >= 2 ? "n" : "" }, h)));
+  th.append(hr); t.append(th);
+  const tb = mk("tbody");
+  rows.forEach((r, i) => {
+    const tr = mk("tr"), s = S.scores[eid(r.e)] || {};
+    tr.append(mk("td", { class: "rank" }, r.any ? String(i + 1) : "–"));
+    const nm = mk("td"); nm.append(document.createTextNode(r.e.title)); nm.append(mk("span", { class: "sub" }, r.done ? r.e.artist : `${r.e.artist} · not fully scored`)); tr.append(nm);
+    C.criteria.forEach((_, k) => tr.append(mk("td", { class: "n" }, typeof s[k] === "number" ? String(s[k]) : "–")));
+    tr.append(mk("td", { class: "n", style: "font-weight:700" }, f2(r.t)));
+    tb.append(tr);
+  });
+  t.append(tb); tw.append(t); wrap.append(tw);
+  const payload = { j: name, t: C.title, s: {}, n: {} };
+  C.entries.forEach((e) => { const id = eid(e); if (S.scores[id]) payload.s[id] = C.criteria.map((_, k) => (typeof S.scores[id][k] === "number" ? S.scores[id][k] : null)); if (S.notes[id]) payload.n[id] = S.notes[id]; });
+  $("myCode").textContent = encode(payload);
+}
+async function copyText(text, msg, sel) {
+  try { await navigator.clipboard.writeText(text); msg.textContent = "Copied. Paste it in a message to the organizer."; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(sel); const s = getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = "Code selected. Press Ctrl+C (or Copy) to copy it."; }
+  setTimeout(() => { msg.textContent = ""; }, 5000);
+}
+$("copyCode").addEventListener("click", () => { const c = $("myCode").textContent; if (c.startsWith("IFC1.")) copyText(c, $("copyToast"), $("myCode")); else $("copyToast").textContent = "Score at least one entry first."; });
+
+/* ---------- Organizer: combine ---------- */
+$("combineBtn").addEventListener("click", () => {
+  const lines = $("codesIn").value.split(/\s+/).filter(Boolean);
+  const byName = new Map(), bad = [];
+  lines.forEach((ln, i) => { try { const d = decode(ln); byName.set(d.j, d); } catch (e) { bad.push(i + 1); } });
+  $("combineErr").textContent = bad.length ? `Couldn't read code ${bad.join(", ")}. Ask that judge to copy it again.` : "";
+  if (!byName.size) { if (!bad.length) $("combineErr").textContent = "Paste at least one judge's code first."; $("finalWrap").textContent = ""; $("judgesUsed").textContent = ""; $("exportRow").hidden = true; combined = null; return; }
+  const jnum = (n) => parseInt(String(n).replace(/\D/g, ""), 10) || 999;
+  const list = [...byName.values()].sort((a, b) => jnum(a.j) - jnum(b.j));
+  const results = C.entries.map((e) => {
+    const id = eid(e);
+    const per = list.map((j) => { const a = j.s[id]; if (!a) return null; const nums = a.filter((x) => typeof x === "number"); return nums.length ? nums.reduce((p, q) => p + q, 0) : null; });
+    const got = per.filter((x) => x !== null);
+    const crit = C.criteria.map((_, k) => { const v = list.map((j) => (j.s[id] ? j.s[id][k] : null)).filter((x) => typeof x === "number"); return v.length ? v.reduce((p, q) => p + q, 0) / v.length : null; });
+    return { e, per, crit, count: got.length, avg: got.length ? got.reduce((p, q) => p + q, 0) / got.length : null };
+  }).sort((a, b) => (b.avg ?? -1) - (a.avg ?? -1));
+  let rank = 0, prev = null;
+  results.forEach((r, i) => { if (r.avg === null) { r.rank = null; return; } if (prev === null || Math.abs(r.avg - prev) > 1e-9) rank = i + 1; r.rank = rank; prev = r.avg; });
+  combined = { list, results };
+
+  const ju = $("judgesUsed"); ju.textContent = "";
+  ju.append(mk("div", { class: "eyebrow", style: "margin-bottom:8px" }, `${list.length} judge${list.length > 1 ? "s" : ""} combined`));
+  const jl = mk("div", { class: "judges-list" }); list.forEach((j) => jl.append(mk("span", {}, j.j))); ju.append(jl);
+  const all = judgeNames(), have = new Set(list.map((j) => j.j)), missing = all.filter((n) => !have.has(n));
+  ju.firstChild.textContent = `${list.length} of ${all.length} judges combined`;
+  if (missing.length) ju.append(mk("p", { class: "muted", style: "font-size:0.85rem;margin:10px 0 0" }, "Still waiting for: " + missing.join(", ")));
+
+  const fw = $("finalWrap"); fw.textContent = "";
+  const tw = mk("div", { class: "table-wrap" }), t = mk("table"), th = mk("thead"), hr = mk("tr");
+  ["Rank", "Entry", ...list.map((j) => j.j), `Average /${MAX()}`].forEach((h, i) => hr.append(mk("th", { class: i >= 2 ? "n" : "" }, h)));
+  th.append(hr); t.append(th);
+  const tb = mk("tbody");
+  results.forEach((r) => {
+    const tr = mk("tr", { class: r.rank === 1 ? "top1" : "" });
+    tr.append(mk("td", { class: "rank" }, r.rank ? (r.rank === 1 ? "1 ★" : String(r.rank)) : "–"));
+    const nm = mk("td"); nm.append(document.createTextNode(r.e.title)); nm.append(mk("span", { class: "sub" }, r.e.artist)); tr.append(nm);
+    r.per.forEach((p) => tr.append(mk("td", { class: "n" }, p === null ? "–" : f2(p))));
+    tr.append(mk("td", { class: "n", style: "font-weight:700" }, r.avg === null ? "–" : f2(r.avg)));
+    tb.append(tr);
+  });
+  t.append(tb); tw.append(t); fw.append(tw);
+  if (results.some((r) => r.count > 0 && r.count < list.length)) fw.append(mk("p", { class: "muted", style: "font-size:0.85rem;margin:10px 0 0" }, "Some judges didn't score every entry. Averages use only the judges who did."));
+  if (results.some((r, i) => r.rank && results.some((o, k) => k !== i && o.rank === r.rank))) fw.append(mk("p", { class: "muted", style: "font-size:0.85rem;margin:6px 0 0" }, "Tied entries share a rank."));
+  $("exportRow").hidden = false;
+});
+
+function download(name, text, type) {
+  const blob = new Blob([text], { type });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$("csvBtn").addEventListener("click", () => {
+  if (!combined) return;
+  const q = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const head = ["Rank", "Entry No.", "Song", "Artist", ...combined.list.map((j) => j.j + " total"), ...C.criteria.map((c) => "Avg " + c.name), "Average total"];
+  const rows = combined.results.map((r) => [r.rank ?? "", r.e.no, r.e.title, r.e.artist, ...r.per.map((p) => (p === null ? "" : f2(p))), ...r.crit.map((x) => (x === null ? "" : f2(x))), r.avg === null ? "" : f2(r.avg)]);
+  download("cover-art-results.csv", "﻿" + [head, ...rows].map((r) => r.map(q).join(",")).join("\r\n"), "text/csv");
+});
+/* ---------- Reset, name, tabs ---------- */
+$("resetBtn").addEventListener("click", () => { $("resetConfirm").hidden = false; $("resetYes").focus(); });
+$("resetNo").addEventListener("click", () => { $("resetConfirm").hidden = true; });
+$("resetYes").addEventListener("click", () => { S = { judge: S.judge, scores: {}, notes: {} }; save(); buildEntries(); $("resetConfirm").hidden = true; window.scrollTo({ top: 0 }); });
+$("judgeName").addEventListener("change", (e) => { S.judge = e.target.value; save(); store("ifonts-judge-number", S.judge); });
+function judgeNames() { const n = Number(C.judges) || 11; return Array.from({ length: n }, (_, i) => "Judge " + (i + 1)); }
+function buildJudgeSelect() {
+  const sel = $("judgeName");
+  judgeNames().forEach((n) => sel.append(mk("option", { value: n }, n)));
+  if (!S.judge) { const shared = store("ifonts-judge-number"); if (shared) { S.judge = shared; save(); } }
+  sel.value = judgeNames().includes(S.judge) ? S.judge : "";
+  if (!sel.value) S.judge = "";
+}
+function route() {
+  const res = location.hash === "#results";
+  $("viewScore").hidden = res; $("viewResults").hidden = !res;
+  $("tabScore").removeAttribute("aria-current"); $("tabResults").removeAttribute("aria-current");
+  (res ? $("tabResults") : $("tabScore")).setAttribute("aria-current", "page");
+  if (res) renderMine();
+  window.scrollTo({ top: 0 });
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- Lightbox ---------- */
+let lbEntry = null, lbFocus = null;
+function openLightbox(e) {
+  lbEntry = e; lbFocus = document.activeElement;
+  $("lbImg").src = e.cover; $("lbImg").alt = `Cover art for ${e.title}`;
+  $("lbSmall").src = e.cover; $("lbSmall").alt = `${e.title} cover at phone size`;
+  $("lbTitle").textContent = e.title; $("lbMeta").textContent = `Entry ${String(e.no).padStart(2, "0")} · ${e.artist}`;
+  $("lbPlay").hidden = !e.file; $("lbPlay").textContent = current && eid(current) === eid(e) && !audio.paused ? "Pause song" : "Play song";
+  $("lightbox").hidden = false; $("lbClose").focus();
+}
+function closeLightbox() { $("lightbox").hidden = true; if (lbFocus) lbFocus.focus(); }
+$("lbClose").addEventListener("click", closeLightbox);
+$("lightbox").addEventListener("click", (ev) => { if (ev.target === $("lightbox")) closeLightbox(); });
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !$("lightbox").hidden) closeLightbox(); });
+$("lbPlay").addEventListener("click", () => { if (!lbEntry) return; playEntry(lbEntry); setTimeout(() => { $("lbPlay").textContent = !audio.paused ? "Pause song" : "Play song"; }, 50); });
+
+/* ---------- Start ---------- */
+(async function start() {
+  try { const r = await fetch("cover-entries.json", { cache: "no-store" }); if (!r.ok) throw new Error(r.status); C = await r.json(); }
+  catch (e) { document.querySelector(".wrap").innerHTML = '<div class="panel pad"><h2>Couldn\'t load the entries</h2><p class="lede">Make sure cover-entries.json is uploaded next to index.html in this repository.</p></div>'; return; }
+  KEY = "ifonts-site-covers1:" + (C.title || "entries");
+  load();
+  $("contestTitle").textContent = C.title || "Song entries";
+  buildJudgeSelect();
+  $("backdrop").style.backgroundImage = `url("${base()}cover.jpg")`;
+  if (C.playerLink) { $("musicLink").href = C.playerLink; $("playerNav").href = C.playerLink; }
+  buildGuide(); buildEntries(); route();
+})();
+</script>
+</body>
+</html>

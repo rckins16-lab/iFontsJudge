@@ -1,0 +1,164 @@
+{
+  "title": "iFONTS Music Cover Art Entries",
+  "musicSite": "",
+  "playerLink": "https://rckins16-lab.github.io/FontsMusic/",
+  "judges": 11,
+  "criteria": [
+    {
+      "name": "Song Representation",
+      "max": 40,
+      "points": [
+        "Mood & Atmosphere: the colors, lighting and overall feel match the song's emotion",
+        "Theme & Story: the image reflects the song's meaning, lyrics or message",
+        "Genre Fit: the style suits the music (R&B, rap, OPM ballad, pop)"
+      ]
+    },
+    {
+      "name": "Creativity and Originality",
+      "max": 25,
+      "points": [
+        "Concept: a fresh, thoughtful idea rather than a generic or stock-looking image",
+        "Artistic Interpretation: the artist's own take on the song, not a copy of the original cover",
+        "Visual Impact: the cover stands out and grabs attention"
+      ]
+    },
+    {
+      "name": "Design and Composition",
+      "max": 20,
+      "points": [
+        "Layout & Balance: the subject, title and artist name are well arranged",
+        "Typography: the lettering is readable and its style suits the song",
+        "Color & Contrast: the colors work together and the key elements stand out"
+      ]
+    },
+    {
+      "name": "Technical Quality",
+      "max": 10,
+      "points": [
+        "Image Quality: sharp, clean and free of unwanted blur, pixelation or awkward edits",
+        "Format: works as a square cover and still reads clearly at small sizes, like a phone screen"
+      ]
+    },
+    {
+      "name": "Overall Impression",
+      "max": 5,
+      "points": [
+        "How memorable the cover is, and how much it makes you want to play the song"
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "name": "Listen first, then look",
+      "text": "Play the song before scoring its cover, so you judge the match and not just the picture."
+    },
+    {
+      "name": "Check it small",
+      "text": "Open a cover to see it at phone size too, since that's how most listeners see it."
+    },
+    {
+      "name": "Judge the art, not the song",
+      "text": "A great song can have a weak cover, and the other way around."
+    }
+  ],
+  "entries": [
+    {
+      "no": 1,
+      "title": "Don't You Worry 'Bout a Thing",
+      "artist": "Mikayla",
+      "cover": "DontYouWorryBoutAThing.jpg",
+      "file": "DontYouWorryBoutAThing.mp4"
+    },
+    {
+      "no": 2,
+      "title": "Angel 2 Me",
+      "artist": "Janji",
+      "cover": "Angel2Me.jpg",
+      "file": "Angel2Me.mp4"
+    },
+    {
+      "no": 3,
+      "title": "Make Me Feel",
+      "artist": "Patty",
+      "cover": "MakeMeFeel.jpg",
+      "file": "MakeMeFeel.mp3"
+    },
+    {
+      "no": 4,
+      "title": "It Depends",
+      "artist": "Comic Neue",
+      "cover": "ItDepends.jpg",
+      "file": "ItDependsCover.mp4"
+    },
+    {
+      "no": 5,
+      "title": "Sarah",
+      "artist": "GVL",
+      "cover": "Sarah.jpg",
+      "file": "Sarah.mp3"
+    },
+    {
+      "no": 6,
+      "title": "Ngayong Gabi",
+      "artist": "Patwek",
+      "cover": "NgayongGabi.jpg",
+      "file": "NgayongGabi.mp4"
+    },
+    {
+      "no": 7,
+      "title": "Catch Me If You Can",
+      "artist": "Abel",
+      "cover": "CatchMeIfYouCan.jpg",
+      "file": "CatchMeIfYouCanAbel.mp4"
+    },
+    {
+      "no": 8,
+      "title": "Escapism",
+      "artist": "Circe",
+      "cover": "Escapism.jpg",
+      "file": "Escpizm.mp4"
+    },
+    {
+      "no": 9,
+      "title": "Hanggang Dito Na Lang",
+      "artist": "Arthor",
+      "cover": "HanggangDitoNaLang.jpg",
+      "file": "Hanggangditonalang.mp4"
+    },
+    {
+      "no": 10,
+      "title": "Devotion",
+      "artist": "Mistral Rub1k",
+      "cover": "Devotion.jpg",
+      "file": "DevotionJustinBieberftDijonMistralRub1k.mp4"
+    },
+    {
+      "no": 11,
+      "title": "Can You Love Me Tonight?",
+      "artist": "Sant x Bright",
+      "cover": "CanYouLoveMeTonight.jpg",
+      "file": "CanYouLoveMeTonightSantXBright.mp4"
+    },
+    {
+      "no": 12,
+      "title": "All the Stars",
+      "artist": "Kerbin x Kylie",
+      "cover": "AllTheStars.jpg",
+      "file": "AllthestarsKerbinxKylie.mp4"
+    },
+    {
+      "no": 13,
+      "title": "Boom",
+      "artist": "Patwek x Abel",
+      "cover": "Boom.jpg",
+      "file": "BoomPatwekxAbel.mp4"
+    },
+    {
+      "no": 14,
+      "title": "Over and Over Again",
+      "artist": "Bailey x Mikayla",
+      "cover": "OverAndOverAgain.jpg",
+      "file": "OverAndOverAgain.mp4"
+    }
+  ]
+}
